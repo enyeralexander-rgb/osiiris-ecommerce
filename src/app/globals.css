@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+/* ============================================
+   OSIIRIS - Fast Fashion Minimalist System
+   Variables injected by ThemeStyleProvider
+   ============================================ */
+
+@theme {
+  /* Flat Industrial Mode Base */
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+  --color-muted: #86868b;
+  --color-border: #000000;
+
+  /* Accent - Pure Monochrome */
+  --color-accent: #000000;
+  --color-accent-hover: #333333;
+  --color-accent-muted: rgba(0, 0, 0, 0.1);
+
+  /* Semantic */
+  --color-success: #000000; /* Replaced default with brutalism */
+  --color-warning: #000000;
+  --color-error: #ff453a; 
+
+  /* Shadows - Minimalist */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-glass: none;
+  --shadow-elevated: none;
+
+  /* Border Radius - ZERO OVERRIDE */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-full: 0px;
+
+  /* Fonts */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* Destroyed Serif */
+}
+
+
+/* === BASE === */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--t-font, var(--font-sans));
+  background-color: var(--t-bg-light, var(--color-background));
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: calc(1rem * var(--t-font-scale, 1));
+}
+
+/* Mobile Readiness: Touch Targets & Overflow Prevention */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+@media (pointer: coarse) {
+  button, a {
+    min-height: 44px;
+  }
+}
+
+
+
+
+
+
+/* === INDUSTRIAL TYPOGRAPHY RULES === */
+h1, h2, h3, h4, h5, h6, .product-title {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0em;
+}
+
+button, label, .btn-inter {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Light mode overrides from theme */
+:root {
+  --color-accent: var(--t-accent, #000000);
+  --color-accent-hover: var(--t-accent-hover, #333333);
+  --color-accent-muted: var(--t-accent-muted, rgba(0, 0, 0, 0.1));
+  --color-success: var(--t-success, #000000);
+  --color-warning: var(--t-warning, #000000);
+  --color-error: var(--t-error, #ff453a);
+}
+
+/* ═══════════════════════════════════════════
+   FAST FASHION MINIMALIST UTILITIES
+   ═══════════════════════════════════════════ */
+
+/* Animaciones directas sin rebotes líquidos */
+.transition-fast {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.15s ease-out;
+}
+
+.animate-slide-up {
+  /* Reemplazando slide-up por fade rápido */
+  animation: fade-in 0.15s ease-out;
+}
+
+/* Shimmer plano para loaders */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #f5f5f5 25%, #e5e5e5 50%, #f5f5f5 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* ═══════════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-foreground);
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+
+
+/* ═══════════════════════════════════════════
+   THEME-AWARE UTILITIES
+   ═══════════════════════════════════════════ */
+
+.bg-subtle {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+
+.bg-subtle-hover:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+
+.input-flat {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #d1d5db;
+  border-radius: 0px;
+  transition: border-color 0.15s ease-out;
+}
+.input-flat::placeholder {
+  color: #9ca3af;
+}
+.input-flat:focus {
+  outline: none;
+  border-color: #000000;
+  box-shadow: 0 0 0 1px #000000;
+}
+
+
+
+.border-subtle {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+
+.hover-subtle:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+
+.divider {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+
+/* ── Animaciones Globales OSIIRIS v2.0 ── */
+
+/* Shimmer para Skeleton components */
+@keyframes osiiris-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ── Hero Carousel Marquee ── */
+
+.hero-carousel__track {
+  animation-name: hero-marquee-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes hero-marquee-scroll {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-33.3333%, 0, 0); }
+}
+
+/* ── Autoplay Marquee (Bershka Style) ── */
+
+.autoplay-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.autoplay-marquee__track {
+  display: flex;
+  width: max-content;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+  will-change: transform;
+  animation: marquee-scroll linear infinite;
+}
+
+.autoplay-marquee--draggable .autoplay-marquee__track {
+  cursor: grab;
+}
+
+.autoplay-marquee--draggable .autoplay-marquee__track:active {
+  cursor: grabbing;
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-33.3333%, 0, 0); } /* Assuming 3x duplication */
+}
+
+.autoplay-marquee__item {
+  flex-shrink: 0;
+}
+
+.autoplay-marquee__nav-buttons {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1rem;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.autoplay-marquee__nav-button {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  color: var(--color-foreground) !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.autoplay-marquee__nav-button:hover {
+  background: rgba(255, 255, 255, 0.9) !important;
+}
+
+.autoplay-marquee__play-pause-button {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  color: var(--color-foreground) !important;
+  width: 44px !important;
+  height: 44px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+/* Glassmorphism utility if not present */
+.bds-blur-light-regular {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.glass-panel-dark {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
